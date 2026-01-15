@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gradient Background Changer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            transition: background 0.8s ease;
+        }
+
+        .card {
+            background: #fff;
+            padding: 35px 40px;
+            border-radius: 12px;
+            text-align: center;
+            width: 340px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        button {
+            padding: 10px 22px;
+            font-size: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #6c7bff;
+            color: #fff;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #5a68e8;
+        }
+
+        .colors {
+            margin-top: 18px;
+            font-size: 14px;
+            color: #444;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 22px;
+            font-size: 13px;
+            color: #777;
+        }
+
+        .heart {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Gradient Background<br>Changer</h1>
+
+        <button onclick="changeGradient()">Change Gradient</button>
+
+        <div class="colors" id="colorText">
+            #ff9a9e → #fad0c4
+        </div>
+
+        <div class="footer">
+            Made with <span class="heart">❤</span> — Hassan
+        </div>
+    </div>
+
+    <script>
+        const gradients = [
+            ["#ff9a9e", "#fad0c4"],
+            ["#a18cd1", "#fbc2eb"],
+            ["#fad0c4", "#ffd1ff"],
+            ["#ffecd2", "#fcb69f"],
+            ["#89f7fe", "#66a6ff"],
+            ["#fddb92", "#d1fdff"],
+            ["#fccb90", "#d57eeb"]
+        ];
+
+        function changeGradient() {
+            const random = Math.floor(Math.random() * gradients.length);
+            const color1 = gradients[random][0];
+            const color2 = gradients[random][1];
+
+            document.body.style.background =
+                `linear-gradient(135deg, ${color1}, ${color2})`;
+
+            document.getElementById("colorText").innerText =
+                `${color1} → ${color2}`;
+        }
+    </script>
+
+</body>
+</html>
